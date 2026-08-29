@@ -12,13 +12,14 @@ class AnchorGenerator:
         rotations: list of angles in rad(e.g., [0, 1.5707]) 
         grid_shape: (H, W) of your feature map (e.g., (248, 216))
         """
+        self.device = device
         self.x_range = torch.tensor(x_range,device=self.device)
         self.y_range = torch.tensor(y_range,device=self.device)
         self.z_center = torch.tensor(z_center,device=self.device)
         self.sizes = torch.tensor(sizes,device=self.device)
         self.rotations = torch.tensor(rotations,device=self.device)
         self.grid_h, self.grid_w = torch.tensor(grid_shape,device=self.device)
-        self.device = device
+
 
     def generate_anchors(self):
         '''
@@ -47,9 +48,9 @@ class AnchorGenerator:
 
         grid = grid.repeat(1,1,num_rotations,1)  # we will be using repeat instead of expand -- we might change the anchor values later, with expand-->problems
 
-        z_center = self.z_center.view(1,1,1,1).repeat(self.grid_h,self.grid_w,num_rotations,1)
-        sizes = self.sizes.view(1,1,1,3).repeat(self.grid_h,self.grid_w,num_rotations,1)
-        rotations = self.rotations.view(1,1,2,1).repeat(self.grid_h,self.grid_w,1,1)
+        z_center = self.z_center.view(1,1,1,1).repeat(self.grid_h,self.grid_w,num_rotations,1).to(self.device)
+        sizes = self.sizes.view(1,1,1,3).repeat(self.grid_h,self.grid_w,num_rotations,1).to(self.device)
+        rotations = self.rotations.view(1,1,2,1).repeat(self.grid_h,self.grid_w,1,1).to(self.device)
 
         anchors = torch.cat([grid,z_center,sizes,rotations],dim=-1).to(self.device) 
 

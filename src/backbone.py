@@ -1,7 +1,7 @@
 import torch.nn as nn
 import torch
 
-class bakcbone(nn.Module):
+class Backbone(nn.Module):
     def __init__(self,in_channels=64, out_channels = [64,128,256],upsample_channels=128,device = 'cuda'):
         super().__init__()
 
@@ -20,7 +20,7 @@ class bakcbone(nn.Module):
             nn.ReLU(inplace=True),
             nn.Conv2d(in_channels=out_channels[1],out_channels= out_channels[1],kernel_size=3,stride=1,padding=1,bias=False),
             nn.BatchNorm2d(out_channels[1]),
-            nn.ReLu(inplace=True)
+            nn.ReLU(inplace=True)
         )
 
         self.block3 = nn.Sequential(
@@ -28,13 +28,13 @@ class bakcbone(nn.Module):
             nn.BatchNorm2d(out_channels[2]),
             nn.ReLU(inplace=True),
             nn.Conv2d(in_channels = out_channels[2],out_channels = out_channels[2],kernel_size = 3, stride = 1, padding = 1, bias = False),
-            nn.Batchnorm2d(out_channels[2]),
-            nn.ReLu(inplace = True)
+            nn.BatchNorm2d(out_channels[2]),
+            nn.ReLU(inplace = True)
         )
 
         ## upsampling now
 
-        self.deconv2 = nn.Sequential(
+        self.deconv1 = nn.Sequential(
             nn.Conv2d(out_channels[0],upsample_channels,kernel_size=1, stride=1, bias=False),
             nn.BatchNorm2d(upsample_channels),
             nn.ReLU(inplace=True)

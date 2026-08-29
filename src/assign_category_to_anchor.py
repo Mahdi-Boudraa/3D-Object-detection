@@ -25,10 +25,10 @@ def assign_anchor_labels(anchors, ground_truth, positive_threshold=0.60, negativ
                         "e.g., pip install mmcv-full -f https://download.openmmlab.com/mmcv/dist/cu111/torch1.8.0/index.html")
     
     # Anchors shape was torch.Size([496, 432, 2, 7]) -> reshape to (N, 7)
-    anchors_bev = anchors.reshape(-1,7)[:, [0,1,3,4,6]]
+    anchors_bev = anchors.reshape(-1,7)[:, [0,1,3,4,6]].to(anchors.device)
     
     # Assuming ground_truth is (M, 7), extracting only BEV parameters
-    gt_boxes_bev = ground_truth[:, [0,1,3,4,6]]
+    gt_boxes_bev = ground_truth[:, [0,1,3,4,6]].to(anchors.device)
 
     # CHANGE: Utilize an oriented CUDA kernel rather than axis-aligned torch.max/min math.
     # Input: (N, 5) and (M, 5)
@@ -42,7 +42,7 @@ def assign_anchor_labels(anchors, ground_truth, positive_threshold=0.60, negativ
     labels = torch.full((num_anchors,), -1, dtype=torch.long, device=anchors.device)
     
     # Match 1: Find best match for each ANCHOR (N,)
-    max_iou_per_anchor, matched_gt_indices = torch.max(iou_matrix, dim=1).to(anchors.device) # when an anchors is part of a multiple truth boxes, choose best match
+    max_iou_per_anchor, matched_gt_indices = torch.max(iou_matrix, dim=1) # when an anchors is part of a multiple truth boxes, choose best match
                                                                           # return best match IoU and its index (0 or 1) if only 2 GTruths 
 
     labels[max_iou_per_anchor < negative_threshold] = 0 # if best match is not good enough don't count it
@@ -51,7 +51,7 @@ def assign_anchor_labels(anchors, ground_truth, positive_threshold=0.60, negativ
     labels[max_iou_per_anchor >= positive_threshold] = 1 # only consider high probable matches; >=0.6 IoU
     
     # Match 2: Enforce forcing rule. Find max match for each Ground Truth (M,)
-    max_iou_per_gt, gt_argmax_anchors = torch.max(iou_matrix, dim=0).to(anchors.device) # returns max and index of best matching anchor for each gound truth
+    max_iou_per_gt, gt_argmax_anchors = torch.max(iou_matrix, dim=0) # returns max and index of best matching anchor for each gound truth
     
     # Force the best-overlapping anchors positive
     for gt_idx, anchor_idx in enumerate(gt_argmax_anchors):

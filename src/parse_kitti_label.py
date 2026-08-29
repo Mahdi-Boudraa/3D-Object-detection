@@ -1,11 +1,11 @@
-import numpy as np
 import torch
+import numpy as np
 
-def get_gt_3d(label_path, target_class='Car',device = 'cuda'):
+def parse_kitti_label(label_path, target_class='Car',device = 'cuda'):
     '''
-    transforms ground truth file into detection boxes for each target_class
-    Output: 
-        (M, 7) -> [x, y, z, dx, dy, dz, yaw]
+    Example usage:
+    gt_boxes = parse_kitti_label('kitti/training/label_2/000008.txt', target_class='Car')
+    print(gt_boxes.shape) # Output: (M, 7) -> [x, y, z, dx, dy, dz, yaw]
     '''
     gt_boxes = []
     
@@ -43,4 +43,5 @@ def get_gt_3d(label_path, target_class='Car',device = 'cuda'):
     if len(gt_boxes) == 0:
         return torch.zeros((0, 7), dtype=torch.float32,device=device)
         
-    return torch.tensor(gt_boxes, dtype=torch.float32, device=device)
+    return torch.tensor(gt_boxes, dtype=torch.float32, device= device)
+

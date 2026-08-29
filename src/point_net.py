@@ -6,8 +6,8 @@ class PointNet(nn.Module):
         super().__init__()
         self.out_features = out_features
 
-        self.linear = nn.Linear(in_features=in_features,out_features=out_features,bias=False)
-        self.normalization = nn.BatchNorm1d(out_features)
+        self.linear = nn.Linear(in_features=in_features,out_features=out_features,bias=False,device=device)
+        self.normalization = nn.BatchNorm1d(out_features,device=device)
         self.relu = nn.ReLU(inplace=True)
         self.device = device
 

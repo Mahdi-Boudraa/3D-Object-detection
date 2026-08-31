@@ -39,8 +39,10 @@ def parse_kitti_label(label_path, target_class='Car',device = 'cuda'):
         yaw_l = (yaw_l + np.pi) % (2 * np.pi) - np.pi
         
         gt_boxes.append([x_l, y_l, z_l, l, w, h, yaw_l])
-        
+
+    # this handels the case where there is no target class found
     if len(gt_boxes) == 0:
+        print('no Cars in this data ...')
         return torch.zeros((0, 7), dtype=torch.float32,device=device)
         
     return torch.tensor(gt_boxes, dtype=torch.float32, device= device)

@@ -23,12 +23,19 @@ def assign_anchor_labels(anchors, ground_truth, positive_threshold=0.60, negativ
     except ImportError:
         raise ImportError("Please install mmcv-full to compute rotated IoU. "
                         "e.g., pip install mmcv-full -f https://download.openmmlab.com/mmcv/dist/cu111/torch1.8.0/index.html")
+
     
     # Anchors shape was torch.Size([496, 432, 2, 7]) -> reshape to (N, 7)
     anchors_bev = anchors.reshape(-1,7)[:, [0,1,3,4,6]].to(anchors.device)
     
     # Assuming ground_truth is (M, 7), extracting only BEV parameters
-    gt_boxes_bev = ground_truth[:, [0,1,3,4,6]].to(anchors.device)
+    gt_boxes_bev = ground_truth.reshape(-1,7)[:, [0,1,3,4,6]].to(anchors.device)
+
+    # we handle the case where we could not find any target class in training data
+    if gt_boxes_bev.shape[0] == 0:
+        labels = torch.zeros((anchors_bev.shape[0],), dtype= torch.long, device= anchors.device)
+        matched_gt_indices = torch.zeros((anchors_bev.shape[0],), dtype=torch.long, device=anchors.device)
+        return labels, matched_gt_indices
 
     # CHANGE: Utilize an oriented CUDA kernel rather than axis-aligned torch.max/min math.
     # Input: (N, 5) and (M, 5)
@@ -58,4 +65,4 @@ def assign_anchor_labels(anchors, ground_truth, positive_threshold=0.60, negativ
         labels[anchor_idx] = 1
         matched_gt_indices[anchor_idx] = gt_idx
         
-    return labels, matched_gt_indices 
+    return labels, matched_gt_indices

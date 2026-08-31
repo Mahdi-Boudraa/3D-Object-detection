@@ -24,8 +24,9 @@ class PseudoImage(nn.Module):
 
         pseudo_image = torch.zeros((self.in_channels,self.grid_y,self.grid_x),device=self.device)
 
-        x_idx = coors[:,0]
-        y_idx = coors[:,1]
+
+        x_idx = coors[...,0].reshape(-1)
+        y_idx = coors[...,1].reshape(-1)
 
         
         pseudo_image[:,y_idx,x_idx] = pillars.t()  # for each point of the grid 432*496 we have 64 features from the pillar in that point

@@ -18,7 +18,7 @@ class PointNet(nn.Module):
         - applies linea transformation then torch.max to choose biggest point as representant for each pillar
         return shape is: (P, out_features) eg. (8230, 64s)
         '''
-        p, n, c = pillars.shape
+        b,p, n, c = pillars.shape
         x = pillars.reshape((-1,c))
         x = self.linear(x)
         x = self.normalization(x)

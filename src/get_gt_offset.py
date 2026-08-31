@@ -48,11 +48,9 @@ def get_gt_offset(anchors, ground_truth, labels, matched_GT_indices):
 
     # stack results along dimension 1 -> Shape (Num_Pos, 7)
     pos_encoded_targets = torch.stack(
-        (x_target, y_target, z_target, w_target, l_target, h_target, yaw_target).to(anchors.device),
-        dim=1
-    )
+        (x_target, y_target, z_target, w_target, l_target, h_target, yaw_target),dim=1)
 
     # Insert positive targets back into their original locations using the mask
     targets_encoded[pos_mask] = pos_encoded_targets
 
-    return targets_encoded
+    return targets_encoded.to(anchors.device)

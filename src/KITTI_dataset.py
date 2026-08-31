@@ -6,6 +6,7 @@ from src.parse_kitti_label import parse_kitti_label
 from src.point_cloud_to_pillars import PointCloudToPillars
 from src.generate_anchors import AnchorGenerator
 from src.assign_category_to_anchor import assign_anchor_labels
+from src.get_gt_offset import get_gt_offset
 
 class KITTIDataset(Dataset):
     def __init__(self, data_dir, mode='train', device = 'cuda'):
@@ -25,7 +26,6 @@ class KITTIDataset(Dataset):
         self.anchors = anchor_generator.generate_anchors()
 
 
-
     def __len__(self):
         return len(self.sample_ids)
 
@@ -37,8 +37,9 @@ class KITTIDataset(Dataset):
         pillars, coords = self.point_2_pillars(bin_path)
 
         gt_boxes = parse_kitti_label(label_path,target_class='Car',device=self.device)
-
         labels, matched_GT_indices = assign_anchor_labels(self.anchors,gt_boxes)
+        
 
-        return pillars,coords,labels, matched_GT_indices
+
+        return pillars,coords,gt_boxes, self.anchors,labels, matched_GT_indices
 

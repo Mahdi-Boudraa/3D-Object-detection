@@ -1,6 +1,7 @@
 import torch
+from torch.utils.data import DataLoader
 
-from point_cloud_to_pillars import PointCloudToPillars
+from KITTI_dataset import KITTIDataset
 from point_net import PointNet
 from pseudo_image import PseudoImage
 from backbone import Backbone
@@ -8,13 +9,20 @@ from detection_head import DetectionHead
 from point_pillars import PointPillars
 from total_loss import TotalLoss
 
+
+
 def main():
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    test_path = '..\\data\\training\\velodyne\\000000.bin'
-    point_2_pillars = PointCloudToPillars()
-    pillars, coords = point_2_pillars(test_path)
+    # test_path = '..\\data\\training\\velodyne\\000000.bin'
+    # point_2_pillars = PointCloudToPillars()
+    # pillars, coords = point_2_pillars(test_path)
+
+    train_dataset = KITTIDataset(data_dir='..\\data',mode='train')
+    train_loader = DataLoader(dataset=train_dataset,
+                              batch_size=1,
+                              shuffle=True)
 
     # we transform pillars to 64 channels, to get more information
     point_net = PointNet(in_features=9,out_features=64)

@@ -9,7 +9,7 @@ from src.assign_category_to_anchor import assign_anchor_labels
 from src.get_gt_offset import get_gt_offset
 
 class KITTIDataset(Dataset):
-    def __init__(self, data_dir, mode='train', device = 'cuda'):
+    def __init__(self, data_dir, mode='train', device = 'cpu'):
         '''
         give path to the data folder
         '''

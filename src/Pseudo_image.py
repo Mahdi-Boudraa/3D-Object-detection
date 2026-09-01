@@ -25,6 +25,7 @@ class PseudoImage(nn.Module):
         pseudo_image = torch.zeros((self.in_channels,self.grid_y,self.grid_x),device=self.device)
 
 
+
         x_idx = coors[...,0].reshape(-1)
         y_idx = coors[...,1].reshape(-1)
 

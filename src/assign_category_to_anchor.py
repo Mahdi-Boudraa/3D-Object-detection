@@ -5,7 +5,7 @@ import mmcv
 import torch
 
 
-def assign_anchor_labels(anchors, ground_truth, positive_threshold=0.60, negative_threshold=0.45):
+def assign_anchor_labels(anchors, ground_truth, positive_threshold=0.60, negative_threshold=0.45, device = 'cpu'):
     """
     Computes BEV IoU (including yaw) between N anchors and M ground truth boxes, 
     and assigns categorical labels and matched GT indices.
@@ -26,15 +26,15 @@ def assign_anchor_labels(anchors, ground_truth, positive_threshold=0.60, negativ
 
     
     # Anchors shape was torch.Size([496, 432, 2, 7]) -> reshape to (N, 7)
-    anchors_bev = anchors.reshape(-1,7)[:, [0,1,3,4,6]].to(anchors.device)
+    anchors_bev = anchors.reshape(-1,7)[:, [0,1,3,4,6]].to(device)
     
     # Assuming ground_truth is (M, 7), extracting only BEV parameters
-    gt_boxes_bev = ground_truth.reshape(-1,7)[:, [0,1,3,4,6]].to(anchors.device)
+    gt_boxes_bev = ground_truth.reshape(-1,7)[:, [0,1,3,4,6]].to(device)
 
     # we handle the case where we could not find any target class in training data
     if gt_boxes_bev.shape[0] == 0:
-        labels = torch.zeros((anchors_bev.shape[0],), dtype= torch.long, device= anchors.device)
-        matched_gt_indices = torch.zeros((anchors_bev.shape[0],), dtype=torch.long, device=anchors.device)
+        labels = torch.zeros((anchors_bev.shape[0],), dtype= torch.long, device= device)
+        matched_gt_indices = torch.zeros((anchors_bev.shape[0],), dtype=torch.long, device=device)
         return labels, matched_gt_indices
 
     # CHANGE: Utilize an oriented CUDA kernel rather than axis-aligned torch.max/min math.
@@ -46,7 +46,7 @@ def assign_anchor_labels(anchors, ground_truth, positive_threshold=0.60, negativ
     num_anchors = iou_matrix.shape[0]
     
     # Default all anchors to Ignored (-1)
-    labels = torch.full((num_anchors,), -1, dtype=torch.long, device=anchors.device)
+    labels = torch.full((num_anchors,), -1, dtype=torch.long, device=device)
     
     # Match 1: Find best match for each ANCHOR (N,)
     max_iou_per_anchor, matched_gt_indices = torch.max(iou_matrix, dim=1) # when an anchors is part of a multiple truth boxes, choose best match

@@ -3,7 +3,7 @@ import torch.nn as nn
 import torch
 
 class AnchorGenerator:
-    def __init__(self,x_range= [0.0, 69.12],y_range=[-39.68, 39.68],z_center=-1.78, sizes=[1.6, 3.9, 1.56], rotations=[0, 1.5707], grid_shape=(496, 432),device='cuda'):
+    def __init__(self,x_range= [0.0, 69.12],y_range=[-39.68, 39.68],z_center=-1.78, sizes=[1.6, 3.9, 1.56], rotations=[0, 1.5707], grid_shape=(496, 432),device='cpu'):
         """
         x_range: [x_min, x_max] (e.g., [0.0, 69.12]) 
         y_range: [y_min, y_max](e.g., [-39.68, 39.68]) 

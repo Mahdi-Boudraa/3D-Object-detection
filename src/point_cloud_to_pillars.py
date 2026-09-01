@@ -10,7 +10,7 @@ class PointCloudToPillars(object):
                  z_min=-3.0, z_max=1.0,
                  vx=0.16, vy=0.16,
                  max_pillars=12000, 
-                 max_points_per_pillar=100,device='cuda'):
+                 max_points_per_pillar=100,device='cpu'):
         
         self.x_min, self.x_max = x_min, x_max
         self.y_min, self.y_max = y_min, y_max

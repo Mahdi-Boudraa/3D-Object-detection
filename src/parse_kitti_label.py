@@ -1,7 +1,7 @@
 import torch
 import numpy as np
 
-def parse_kitti_label(label_path, target_class='Car',device = 'cuda'):
+def parse_kitti_label(label_path, target_class='Car',device = 'cpu'):
     '''
     Example usage:
     gt_boxes = parse_kitti_label('kitti/training/label_2/000008.txt', target_class='Car')
@@ -42,7 +42,6 @@ def parse_kitti_label(label_path, target_class='Car',device = 'cuda'):
 
     # this handels the case where there is no target class found
     if len(gt_boxes) == 0:
-        print('no Cars in this data ...')
         return torch.zeros((0, 7), dtype=torch.float32,device=device)
         
     return torch.tensor(gt_boxes, dtype=torch.float32, device= device)

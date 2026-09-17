@@ -29,7 +29,8 @@ def get_gt_offset(anchors, ground_truth, labels, matched_GT_indices):
     # 3. Apply mask to extract relevant data
     anchors_masked = anchors[pos_mask] # Shape: (Num_Pos, 7)
     matched_GT_indices_masked = matched_GT_indices[pos_mask] # Shape: (Num_Pos,)
-
+    matched_GT_indices_masked = matched_GT_indices_masked.to(anchors.device)
+    ground_truth = ground_truth.to(anchors.device) #############################
     ground_truth_masked = ground_truth[matched_GT_indices_masked] # Shape: (Num_Pos, 7)
 
     diag_base_a = torch.sqrt(anchors_masked[:, 3]**2 + anchors_masked[:, 4]**2)

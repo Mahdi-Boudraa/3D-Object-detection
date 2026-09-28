@@ -1,5 +1,4 @@
 import torch
-import numpy as np
 
 def assign_anchor_labels(anchors, ground_truth, positive_threshold=0.60, negative_threshold=0.45, device='cuda'):
     """
@@ -14,10 +13,7 @@ def assign_anchor_labels(anchors, ground_truth, positive_threshold=0.60, negativ
     # 1. Reshape and explicitly push tensors to the requested device (GPU)
     # BEV layout expected by box_iou_rotated: [x_center, y_center, dx, dy, yaw]
     anchors_bev = anchors.reshape(-1, 7)[:, [0, 1, 3, 4, 6]].to(device)
-    if isinstance(anchors, np.ndarray):
-        anchors = torch.from_numpy(anchors)
-    if isinstance(ground_truth, np.ndarray):
-        ground_truth = torch.from_numpy(ground_truth)
+    
     gt_boxes_bev = ground_truth.reshape(-1, 7)[:, [0, 1, 3, 4, 6]].to(device)
 
     num_anchors = anchors_bev.shape[0]

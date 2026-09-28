@@ -1,0 +1,15 @@
+# Python / PyTorch Cache
+__pycache__/
+*.pyc
+.vs/
+.vscode/
+
+# Git & Docs
+.git/
+.gitignore
+
+# Datasets and Large Checkpoints
+predictions_kitti/
+checkpoints/
+*.bin
+*.pkl

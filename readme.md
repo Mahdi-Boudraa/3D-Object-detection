@@ -201,7 +201,7 @@ docker run --rm --gpus all 3d_detection:latest
 
 ---
 
-## Recruiter & Interviewer Technical FAQ
+## FAQ
 
 ### 1. Why PointPillars over 3D Voxel Convolutions?
 Standard $3\text{D}$ voxelization uses $3\text{D}$ convolutions ($O(N^3)$ computational complexity), creating severe real-time memory and latency bottlenecks on embedded automotive hardware. PointPillars collapses point sets along vertical columns into a single $2\text{D}$ pseudo-image canvas. This allows us to leverage fast, hardware-accelerated $2\text{D}$ convolutions while preserving key $3\text{D}$ spatial features.
